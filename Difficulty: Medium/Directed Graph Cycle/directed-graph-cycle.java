@@ -1,36 +1,33 @@
+import java.util.ArrayList;
+
 class Solution {
-    public boolean isCyclic(int V, int[][] edges) {
-        // code here
-        ArrayList<ArrayList<Integer>> adj = new ArrayList<>();
-        for(int i = 0 ; i< V ; i++){
-            adj.add(new ArrayList<>());
-        }
-        for(int[] edge : edges){
-            adj.get(edge[0]).add(edge[1]);
-        }
-        int indegree[] = new int[V];
-        for(int i =0 ; i < V ; i++){
-            for(int it : adj.get(i) ){
-                indegree[it]++;
+    public boolean isCyclic(ArrayList<ArrayList<Integer>> adj) {
+        int V = adj.size();
+        boolean[] vis = new boolean[V];
+        boolean[] pathvis = new boolean[V];
+        for (int i = 0; i < V; i++) {
+            if (!vis[i]) {
+                if (dfs(i, adj, vis, pathvis)) {
+                    return true;
+                }
             }
         }
-        Queue<Integer> q = new LinkedList<>();
-        for(int i = 0 ; i < V ; i++){
-            if(indegree[i] == 0){
-                q.add(i);
+        return false;
+    }
+    private boolean dfs(int node, ArrayList<ArrayList<Integer>> adj, boolean[] vis, boolean[] pathvis) {
+        vis[node] = true;
+        pathvis[node] = true;
+
+        for (int neighbor : adj.get(node)) {
+            if (!vis[neighbor]) {
+                if (dfs(neighbor, adj, vis, pathvis)) {
+                    return true;
+                }
+            } else if (pathvis[neighbor]) {
+                return true;
             }
         }
-        int cnt = 0;
-        while(!q.isEmpty()){
-            int node = q.peek();
-            q.remove();
-            cnt++;
-            for(int i : adj.get(node)){
-                indegree[i]--;
-                if(indegree[i] == 0)q.add(i);
-            }
-        }
-        if(cnt == V)return false;
-        return true;
+        pathvis[node] = false;
+        return false;
     }
 }
