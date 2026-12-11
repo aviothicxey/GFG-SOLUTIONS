@@ -1,17 +1,16 @@
 class Solution {
-    public ArrayList<ArrayList<String>> anagrams(String[] strs) {
+    public ArrayList<ArrayList<String>> anagrams(String[] arr) {
         // code here
-        Map<String,  ArrayList<String>> res = new HashMap<>();
-            for (String s : strs) {
-                int[] count = new int[26];
-                for (char c : s.toCharArray()) {
-                    count[c - 'a']++;
-                }
-                String key = Arrays.toString(count);
-                res.putIfAbsent(key, new ArrayList<>());
-                res.get(key).add(s);
+        HashMap<String,ArrayList<String>> map = new HashMap<>();
+        for(String s : arr){
+            int cnt[] = new int[26];
+            for(char c : s.toCharArray()){
+                cnt[c -'a']++;
             }
-        return new ArrayList<>(res.values());
-        
+            String key = Arrays.toString(cnt);
+            map.putIfAbsent(key,new ArrayList<>());
+            map.get(key).add(s);
+        }
+        return new ArrayList<>(map.values());
     }
 }
