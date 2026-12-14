@@ -1,19 +1,24 @@
 class Solution {
-    public ArrayList<Integer> dfs(ArrayList<ArrayList<Integer>> adj) {
-        // code here
-        boolean[] vis = new boolean[adj.size()];
-        ArrayList<Integer> ans = new ArrayList<>();
-        dfss(vis , adj , 0 , ans);
-        return ans;
+  public ArrayList<Integer> dfs(ArrayList<ArrayList<Integer>> adj) {
+    // code here
+    ArrayList<Integer> list = new ArrayList<>();
+    boolean[] vis = new boolean[adj.size()];
+    
+    for (int i = 0; i < adj.size(); i++) {
+      if (vis[i] == false ){
+          dfs(adj , vis , list , i);
+      }
     }
-    public void dfss(boolean[]vis , ArrayList<ArrayList<Integer>> adj ,
-    int node, ArrayList<Integer> ans){
-        vis[node] = true;
-        ans.add(node);
-        for(int neigh : adj.get(node)){
-            if(vis[neigh] == false){
-                dfss(vis, adj , neigh , ans);
-            }
-        }
-    }
+    return list;
+  }
+  void dfs(ArrayList<ArrayList<Integer>> adj , boolean[] vis ,
+  ArrayList<Integer> list , int i ){
+      vis[i]= true;
+      list.add(i);
+      for(int x : adj.get(i)){
+          if(vis[x] == false){
+              dfs(adj,vis,list,x);
+          }
+      }
+  }
 }
